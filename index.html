@@ -1,0 +1,63 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9b4f3b"><title>Ñathô</title>
+<style>
+:root{--paper:#fffaf4;--ink:#382b25;--muted:#75665e;--red:#9b4f3b;--gold:#c79243;--line:#eadbcd}
+*{box-sizing:border-box}body{margin:0;background:#efe4d8;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}.app{max-width:520px;min-height:100vh;margin:auto;background:var(--paper);padding-bottom:88px}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#fffaf4ee;backdrop-filter:blur(12px);border-bottom:1px solid #eadbcd88}
+.logo{font-size:28px;font-weight:950}.logo b{color:var(--red)}.avatar{width:40px;height:40px;border-radius:50%;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+main{padding:18px}.screen{display:none}.screen.active{display:block}h1{font-size:31px;line-height:1.08;margin:8px 0}.muted{color:var(--muted);line-height:1.45;font-size:14px}
+.hero{min-height:510px;border-radius:28px;overflow:hidden;position:relative;background-image:linear-gradient(180deg,#2e211333,#2e2113e8),url("assets/centro_ceremonial.jpeg");background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:22px;color:white}.hero h1{font-size:39px}.hero p{color:#fffdf8cc}
+.pill{display:inline-block;padding:7px 10px;border-radius:11px;background:#fff2dfdd;color:#633c2c;font-size:11px;font-weight:900}
+.btn{border:0;border-radius:15px;padding:14px 17px;font-weight:900;cursor:pointer}.primary{width:100%;background:var(--red);color:#fff;box-shadow:0 4px 0 #733a2c}.secondary{background:#f1e4d8;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:21px;padding:17px;margin:14px 0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.character{display:flex;align-items:center;gap:14px}.character img{width:100px;height:100px;object-fit:cover;object-position:center top;border-radius:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 5px;text-align:center}.stat b{display:block;font-size:17px}.stat small{color:var(--muted)}
+.progress{height:10px;border-radius:99px;background:#eee0d3;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.map{position:relative}.map:before{content:"";position:absolute;left:25px;top:30px;bottom:30px;width:4px;background:#ead7c7;border-radius:8px}
+.node{position:relative;width:100%;display:flex;align-items:center;gap:13px;margin:10px 0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:18px;text-align:left}.icon{z-index:1;width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f3dfcf;font-size:24px}.node small{display:block;color:var(--muted);margin-top:3px}.locked{opacity:.5}
+.lesson{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}
+.choice{width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:15px;padding:15px;margin:7px 0;font-weight:800}.choice.correct{border-color:#6e8c69;background:#edf4e9}.choice.wrong{border-color:#bb624c;background:#fff0eb}
+.feedback{padding:14px;border-radius:14px;background:#f6ede4;margin-top:10px}.center{text-align:center}.big{font-size:60px}.notice{font-size:12px;color:#75665e;background:#fbf0e5;border-radius:13px;padding:11px;margin-top:15px}
+.bottom{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.bottom button{border:0;background:transparent;color:#89786e;font-size:10px;font-weight:850;padding:5px 2px}.bottom button.active{color:var(--red)}.bottom span{display:block;font-size:20px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:15px}
+</style></head><body><div class="app">
+<header><div class="logo">Ñath<b>ô</b></div><div class="avatar"><img src="assets/guerrero_botzanga.jpeg" alt="Guerrero Botzanga"></div></header>
+<main>
+<section id="inicio" class="screen active"><div class="hero"><div><span class="pill">Temoaya · Ñathô</span><h1>Aprende, escucha y descubre tu lengua.</h1><p>Un espacio para acercarte al otomí de Temoaya paso a paso.</p><button class="btn primary" data-go="aprender">Comenzar a aprender →</button></div></div>
+<div class="card character"><img src="assets/guerrero_botzanga.jpeg" alt="Guerrero Botzanga"><div><b>Botzanga te acompaña</b><p class="muted">El personaje forma parte de la identidad visual de Ñathô.</p></div></div>
+<div class="stats"><div class="stat">🔥<b>3 días</b><small>Racha</small></div><div class="stat">⭐<b>120 XP</b><small>XP</small></div><div class="stat">❤️<b>5</b><small>Corazones</small></div></div></section>
+
+<section id="aprender" class="screen"><h1>Mapa de aprendizaje 🗺️</h1><p class="muted">Avanza por unidades y desbloquea nuevos contenidos.</p><div class="map">
+<button class="node" data-go="unidad"><div class="icon">👋</div><div><b>Unidad 1 · Saludos</b><small>Desbloqueada · 28%</small></div></button>
+<button class="node" data-go="unidad"><div class="icon">🗣️</div><div><b>Presentaciones</b><small>Parte de la Unidad 1</small></div></button>
+<button class="node locked" data-go="bloqueado"><div class="icon">💬</div><div><b>Conversación básica</b><small>Bloqueada</small></div></button>
+<button class="node locked" data-go="bloqueado"><div class="icon">🌿</div><div><b>Cultura y comunidad</b><small>Próxima unidad</small></div></button></div></section>
+
+<section id="unidad" class="screen"><button class="btn secondary" data-go="aprender">← Volver al mapa</button><h1>Unidad 1</h1><p class="muted">Saludos y presentaciones</p>
+<div class="card"><span class="pill">4 lecciones</span><h2>Primeros pasos</h2><p class="muted">Aprende expresiones básicas y practica con ejercicios cortos.</p><div class="progress"><i style="width:28%"></i></div></div>
+<div class="card"><div class="lesson"><div class="icon">👋</div><div style="flex:1"><b>1. Saludos</b><div class="muted">4 ejercicios</div></div><span>✓</span></div><button class="btn primary" style="margin-top:14px" data-go="leccion">Abrir lección</button></div>
+<div class="card"><div class="lesson"><div class="icon">🗣️</div><div><b>2. Presentaciones</b><div class="muted">Próximamente</div></div><span>🔒</span></div></div></section>
+
+<section id="leccion" class="screen"><div class="row between"><button class="btn secondary" data-go="unidad">←</button><b>Lección 1</b><span>❤️ 5</span></div>
+<div class="center"><span class="pill">Ejercicio 1 de 4</span><h1>¿Cómo se dice “hola”?</h1><p class="muted">Selecciona la respuesta correcta.</p></div>
+<div id="choices"><button class="choice" data-correct="false">Opción A · pendiente de validación</button><button class="choice" data-correct="true">Opción B · pendiente de validación</button><button class="choice" data-correct="false">Opción C · pendiente de validación</button></div><div id="feedback" class="feedback" hidden></div>
+<button id="continue" class="btn primary" style="margin-top:12px" hidden data-go="resultado">Continuar</button><div class="notice">Las traducciones son provisionales y serán validadas antes de la versión final.</div></section>
+
+<section id="resultado" class="screen"><div class="center"><div class="big">🎉</div><h1>¡Lección completada!</h1><p class="muted">Has avanzado un paso más.</p></div><div class="stats"><div class="stat">⭐<b>+10</b><small>XP</small></div><div class="stat">🔥<b>+1</b><small>Racha</small></div><div class="stat">❤️<b>5</b><small>Corazones</small></div></div><div class="card"><div class="row between"><b>Unidad 1</b><b>35%</b></div><div class="progress" style="margin-top:10px"><i style="width:35%"></i></div></div><button class="btn primary" data-go="aprender">Volver al aprendizaje</button></section>
+
+<section id="premios" class="screen"><h1>Recompensas 🏆</h1><p class="muted">Tus logros y avances.</p><div class="card center"><div class="big">🦌</div><h2>Explorador de Temoaya</h2><p class="muted">Insignia de ejemplo.</p><span class="pill">En progreso</span></div></section>
+<section id="diccionario" class="screen"><h1>Diccionario 📖</h1><p class="muted">Aquí podremos buscar palabras y expresiones.</p><input id="search" placeholder="Escribe una palabra…"><div id="dict" class="card"><b>Diccionario preparado</b><p class="muted">Las traducciones se incorporarán y validarán.</p></div></section>
+<section id="perfil" class="screen"><h1>Mi perfil 👤</h1><div class="card character"><img src="assets/guerrero_botzanga.jpeg" alt="Guerrero Botzanga"><div><b>Aprendiz de Ñathô</b><p class="muted">Nivel 2 · 120 XP</p></div></div><div class="stats"><div class="stat">🔥<b>3</b><small>Racha</small></div><div class="stat">⭐<b>120</b><small>XP</small></div><div class="stat">🏅<b>1</b><small>Insignia</small></div></div></section>
+<section id="bloqueado" class="screen"><div class="center"><div class="big">🔒</div><h1>Contenido bloqueado</h1><p class="muted">Completa las lecciones anteriores para continuar.</p><button class="btn primary" data-go="aprender">Regresar al mapa</button></div></section>
+</main>
+<nav class="bottom"><button data-nav="inicio"><span>🏠</span>Inicio</button><button data-nav="aprender"><span>🗺️</span>Aprender</button><button data-nav="premios"><span>🏆</span>Premios</button><button data-nav="diccionario"><span>📖</span>Diccionario</button><button data-nav="perfil"><span>👤</span>Perfil</button></nav>
+</div>
+<script>
+const screens=[...document.querySelectorAll(".screen")],nav=[...document.querySelectorAll("[data-nav]")];
+function go(id){const s=document.getElementById(id);if(!s)return;screens.forEach(x=>x.classList.toggle("active",x.id===id));nav.forEach(x=>x.classList.toggle("active",x.dataset.nav===id||["unidad","leccion","resultado","bloqueado"].includes(id)&&x.dataset.nav==="aprender"));window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);const n=e.target.closest("[data-nav]");if(n)go(n.dataset.nav);const c=e.target.closest(".choice");if(c){document.querySelectorAll(".choice").forEach(x=>x.disabled=true);const ok=c.dataset.correct==="true";c.classList.add(ok?"correct":"wrong");const f=document.getElementById("feedback");f.hidden=false;f.innerHTML=ok?"✨ <b>¡Muy bien!</b> +10 XP.":"💡 <b>Casi.</b> Revisa la respuesta.";document.getElementById("continue").hidden=false}});
+document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.trim().replace(/[<>&"]/g,"");document.getElementById("dict").innerHTML=q?"<b>"+q+"</b><p class='muted'>🟡 Traducción pendiente de validación.</p>":"<b>Diccionario preparado</b><p class='muted'>Las traducciones se incorporarán y validarán.</p>"});
+go("inicio");
+</script></body></html>
